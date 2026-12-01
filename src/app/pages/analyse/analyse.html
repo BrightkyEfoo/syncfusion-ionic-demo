@@ -1,0 +1,53 @@
+<div class="flex flex-col gap-4 p-4 md:p-6">
+  <div class="flex flex-wrap items-center gap-3">
+    <h1 class="mr-auto text-2xl font-semibold">Analyse</h1>
+    <label class="flex items-center gap-2 text-sm">
+      Lignes
+      <select
+        class="rounded-lg border border-gray-300 bg-white px-2 py-1.5 dark:border-gray-600 dark:bg-gray-900"
+        (change)="selectRowCount($event)"
+      >
+        @for (count of rowCounts; track count) {
+          <option [value]="count" [selected]="count === rowCount()">
+            {{ count.toLocaleString('fr') }}
+          </option>
+        }
+      </select>
+    </label>
+    <button type="button" class="e-btn" (click)="saveView()">Enregistrer la vue</button>
+    <button type="button" class="e-btn" (click)="loadView()">Charger la vue</button>
+  </div>
+  <p class="min-h-5 text-sm text-gray-600 dark:text-gray-300" role="status">
+    @if (renderTime() !== null) {
+      Premier rendu du Pivot : {{ renderTime() }} ms.
+    }
+    {{ message() }}
+  </p>
+  <!-- `track` recrée le Pivot à chaque changement de taille, pour mesurer un vrai premier rendu.
+       Le <div> est nécessaire : Syncfusion déplace sa balise, Angular perdrait son repère. -->
+  @for (count of [rowCount()]; track count) {
+    <div>
+      <ejs-pivotview
+        [dataSourceSettings]="settings()"
+        [gridSettings]="gridSettings"
+        [chartSettings]="chartSettings()"
+        [displayOption]="displayOption"
+        [showFieldList]="true"
+        [showGroupingBar]="true"
+        [showToolbar]="true"
+        [toolbar]="toolbar"
+        [allowCalculatedField]="true"
+        [allowConditionalFormatting]="true"
+        [enableVirtualization]="true"
+        [allowExcelExport]="true"
+        [allowPdfExport]="true"
+        (load)="onLoad()"
+        (dataBound)="onDataBound()"
+        (enginePopulated)="onEnginePopulated($event)"
+        (beforeExport)="fixPdfFileName($event)"
+        width="100%"
+        height="600"
+      />
+    </div>
+  }
+</div>

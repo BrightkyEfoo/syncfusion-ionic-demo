@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-4 p-4 md:p-6">
+  <h1 class="text-2xl font-semibold">Planning</h1>
+  <ejs-schedule
+    [selectedDate]="today"
+    [views]="views"
+    currentView="WorkWeek"
+    [firstDayOfWeek]="1"
+    startHour="08:00"
+    endHour="19:00"
+    [eventSettings]="eventSettings"
+    height="620px"
+  />
+</div>

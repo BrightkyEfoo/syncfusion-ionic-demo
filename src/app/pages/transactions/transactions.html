@@ -1,0 +1,39 @@
+<div class="flex flex-col gap-4 p-4 md:p-6">
+  <h1 class="text-2xl font-semibold">Transactions</h1>
+  <ejs-grid
+    [dataSource]="transactions()"
+    [allowPaging]="true"
+    [pageSettings]="pageSettings"
+    [allowSorting]="true"
+    [allowFiltering]="true"
+    [filterSettings]="filterSettings"
+    [allowResizing]="true"
+    [allowExcelExport]="true"
+    [toolbar]="toolbar"
+    (toolbarClick)="onToolbarClick($event)"
+  >
+    <e-columns>
+      <e-column field="id" headerText="N°" textAlign="Right" width="100" [isPrimaryKey]="true" />
+      <e-column field="date" headerText="Date" type="date" [format]="dateFormat" width="130" />
+      <e-column field="region" headerText="Région" width="130" />
+      <e-column field="produit" headerText="Produit" width="150" />
+      <e-column field="canal" headerText="Canal" width="120" />
+      <e-column
+        field="montant"
+        headerText="Montant (FCFA)"
+        textAlign="Right"
+        format="N0"
+        width="170"
+      />
+      <e-column field="statut" headerText="Statut" width="140">
+        <ng-template #template let-row>
+          <span
+            class="rounded-full px-2.5 py-0.5 text-xs font-medium"
+            [class]="badge(row.statut)"
+            >{{ row.statut }}</span
+          >
+        </ng-template>
+      </e-column>
+    </e-columns>
+  </ejs-grid>
+</div>

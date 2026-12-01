@@ -1,0 +1,5 @@
+{
+  "appId": "com.isnov.syncfusiondemo",
+  "appName": "Isnov Ionic Demo",
+  "webDir": "dist/isnov-ionic-demo/browser"
+}

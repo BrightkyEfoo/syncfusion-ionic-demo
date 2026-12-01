@@ -1,0 +1,10 @@
+/*
+ * Styles Syncfusion (thème Tailwind 3), dans une feuille séparée du chargement initial.
+ * pivotview/index.css contient déjà base, grid et leurs dépendances. Les autres composants
+ * s'ajoutent par leur fichier propre : un second index.css dupliquerait base.css (550 ko).
+ */
+@import '@syncfusion/ej2-tailwind3-theme/styles/pivotview/index.css';
+@import '@syncfusion/ej2-tailwind3-theme/styles/sidebar/sidebar.css';
+@import '@syncfusion/ej2-tailwind3-theme/styles/data-form/data-form.css';
+@import '@syncfusion/ej2-tailwind3-theme/styles/recurrence-editor/recurrence-editor.css';
+@import '@syncfusion/ej2-tailwind3-theme/styles/schedule/schedule.css';
