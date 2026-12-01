@@ -6,6 +6,8 @@ onglets) empaquetée en APK Android avec Capacitor.
 
 **Stack :** Ionic 9, Angular 21 (standalone, avec zone.js), Capacitor 8, Tailwind CSS v4, Syncfusion EJ2 35.2.12.
 
+**Version web :** [syncfusion-angular-demo](https://github.com/BrightkyEfoo/syncfusion-angular-demo).
+
 ## Aperçu
 
 Émulateur Pixel Tablet, Android 16, paysage.
